@@ -1,0 +1,22 @@
+spring:
+  cloud:
+    apenfeign:
+      client:
+        config:
+           #超时设置
+           #默认超时
+          default:
+            logger-level: full
+            connect-timeout: 1000
+            read-timeout: 5000
+            #指定服务超时
+          service-product:
+            logger-level: full
+            connect-timeout: 3000
+            read-timeout: 5000
+           # request-interceptors:
+            #  - com.example.feign.interceptor.FeignRequestInterceptor
+#开启兜底策略
+feign:
+  sentinel:
+    enabled: true
